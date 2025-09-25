@@ -1,291 +1,36 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Cumple 22 Aynuuuu — Fiesta de disfraces (3/10/2025)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0f0f13; --card:#17171f; --ink:#eaeaff; --muted:#b7b7c9;
-    --acc:#a78bfa; --acc2:#22d3ee; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444;
-    --radius:18px; --shadow:0 10px 35px rgba(0,0,0,.35);
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
-    color:var(--ink); background:
-      radial-gradient(1000px 600px at 10% -10%, rgba(167,139,250,.20), transparent 50%),
-      radial-gradient(1000px 600px at 100% 0%, rgba(34,211,238,.18), transparent 40%),
-      var(--bg);
-    min-height:100svh; display:grid; place-items:center; padding:28px;
-  }
-  .wrap{width:min(980px,100%); display:grid; gap:22px;}
-  .hero{
-    position:relative; border-radius:var(--radius); background:linear-gradient(160deg,#1b1b25, #14141b 60%);
-    padding:28px; overflow:hidden; box-shadow:var(--shadow);
-  }
-  .tag{display:inline-block; padding:8px 12px; border-radius:999px; background:rgba(167,139,250,.15); color:#e9ddff; font-weight:700; letter-spacing:.3px; margin-bottom:10px}
-  h1{font-family:Unbounded, Poppins, sans-serif; font-size:clamp(28px,6vw,48px); line-height:1.05; margin:6px 0 10px}
-  .sub{color:var(--muted); font-size:clamp(14px,2.5vw,16px)}
-  .pillz{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
-  .pill{padding:8px 12px; border:1px solid rgba(255,255,255,.12); border-radius:999px; color:#eaeaff; font-size:14px}
-  .grid{display:grid; grid-template-columns:1.1fr .9fr; gap:22px}
-  @media (max-width:860px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
-  .count{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:8px}
-  .box{background:#11121a; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:14px; text-align:center}
-  .num{font-family:Unbounded, Poppins; font-size:clamp(22px,6vw,36px); font-weight:800}
-  .lab{font-size:12px; color:var(--muted); letter-spacing:.8px; text-transform:uppercase}
-  .cta-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
-  .btn{appearance:none; border:0; cursor:pointer; padding:12px 16px; border-radius:12px; font-weight:700; letter-spacing:.2px}
-  .btn.primary{background:linear-gradient(90deg, var(--acc), var(--acc2)); color:#0a0b10}
-  .btn.ghost{background:transparent; color:var(--ink); border:1px solid rgba(255,255,255,.14)}
-  .map iframe{width:100%; height:280px; border:0; border-radius:14px}
-  .list{display:grid; gap:10px; margin:8px 0 0}
-  .li{display:flex; gap:10px; align-items:flex-start; color:#eaeaff}
-  .li b{font-weight:700}
-  .li span{color:var(--muted)}
-  form{display:grid; gap:10px; margin-top:6px}
-  label{font-size:13px; color:var(--muted)}
-  input, select, textarea{
-    width:100%; background:#0f0f16; color:#eef; border:1px solid rgba(255,255,255,.14);
-    border-radius:10px; padding:12px 12px; font:inherit; outline:none;
-  }
-  textarea{min-height:96px; resize:vertical}
-  .footnote{font-size:12px; color:var(--muted); margin-top:6px}
-  .ok{color:var(--ok)} .warn{color:var(--warn)} .err{color:var(--err)}
-  .disclaimer{font-size:12px; color:#9aa; margin-top:10px}
-</style>
-</head>
-<body>
-  <div class="wrap">
-    <section class="hero">
-      <span class="tag">🎭 Cumple 22 Aynuuuu — ¡Fiesta de disfraces!</span>
-      <h1>3 de octubre de 2025 — 21:30</h1>
-      <p class="sub">Traé algo para tomar 🍹 · Música, bailes, sorpresas y <b>premio al mejor disfraz</b> 🏆</p>
-      <div class="pillz">
-        <div class="pill">📍 Rodolfo Walsh 1579, Cipolletti</div>
-        <div class="pill">🕘 Llegá entre 21:30 y 22:00</div>
-        <div class="pill">✨ Creatividad <i>full</i></div>
-      </div>
-    </section>
-
-    <section class="grid">
-      <!-- Cuenta regresiva -->
-      <div class="card">
-        <h3>⏳ Cuenta regresiva</h3>
-        <div class="count" id="countdown">
-          <div class="box"><div class="num" id="d">—</div><div class="lab">Días</div></div>
-          <div class="box"><div class="num" id="h">—</div><div class="lab">Horas</div></div>
-          <div class="box"><div class="num" id="m">—</div><div class="lab">Min</div></div>
-          <div class="box"><div class="num" id="s">—</div><div class="lab">Seg</div></div>
-        </div>
-        <div class="cta-row">
-          <a class="btn ghost" id="addCal" href="#">➕ Agregar al calendario</a>
-        </div>
-        <p class="footnote">Horario en <b>América/Argentina/Salta (UTC−3)</b>.</p>
-      </div>
-
-      <!-- Mapa + info -->
-      <div class="card">
-        <h3>🗺️ ¿Cómo llegar?</h3>
-        <div class="map">
-          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Rodolfo+Walsh+1579,+Cipolletti&output=embed">
-          </iframe>
-        </div>
-        <div class="cta-row">
-          <a class="btn primary" target="_blank"
-             href="https://www.google.com/maps/search/?api=1&query=Rodolfo+Walsh+1579%2C+Cipolletti">Abrir en Google Maps</a>
-          <button class="btn ghost" id="copyAddr">Copiar dirección</button>
-        </div>
-        <div class="list">
-          <div class="li">🥤 <span><b>Traé</b> algo para tomar (compartimos).</span></div>
-          <div class="li">🏆 <span><b>Premio</b> al mejor disfraz — creatividad a pleno.</span></div>
-          <div class="li">🎶 <span><b>Música</b>, bailes y sorpresas toda la noche.</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RSVP -->
-    <section class="card">
-      <h3>✅ Confirmar asistencia (RSVP)</h3>
-      <form id="rsvpForm">
-        <div class="grid" style="grid-template-columns:1fr 1fr; gap:10px">
-          <div>
-            <label>Nombre y apellido</label>
-            <input required name="name" placeholder="Tu nombre" />
-          </div>
-          <div>
-            <label>Contacto (email o WhatsApp)</label>
-            <input required name="contact" placeholder="ej: +54 9 299 408 0055" />
-          </div>
-        </div>
-        <div class="grid" style="grid-template-columns:1fr 1fr; gap:10px">
-          <div>
-            <label>¿De qué te vas a disfrazar?</label>
-            <input name="costume" placeholder="Ej: Pirata intergalácticx" />
-          </div>
-          <div>
-            <label>¿Traés bebida?</label>
-            <select name="drink">
-              <option value="Sí">Sí</option>
-              <option value="No">No</option>
-              <option value="A coordinar">A coordinar</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid" style="grid-template-columns:1fr 1fr; gap:10px">
-          <div>
-            <label>¿Vas con alguien? (+1)</label>
-            <select name="plus1">
-              <option value="No">No</option>
-              <option value="+1">+1</option>
-              <option value="+2">+2</option>
-              <option value="Grupo">Grupo</option>
-            </select>
-          </div>
-          <div>
-            <label>Comentario</label>
-            <input name="note" placeholder="Algo que quieras avisar..." />
-          </div>
-        </div>
-        <button class="btn primary" type="submit">Confirmar asistencia</button>
-        <span id="status" class="footnote"></span>
-        <p class="disclaimer">Tus datos se usan sólo para organizar el evento.</p>
-      </form>
-    </section>
-  </div>
-
-  <!-- Supabase (DB) -->
-  <script type="module">
-    // ===== CONFIGURACIÓN =====
-    // 1) Creá proyecto en https://supabase.com
-    // 2) Pegá tus claves:
-    const SUPABASE_URL = "https://TU-PROYECTO.supabase.co"; // <-- reemplazar
-    const SUPABASE_ANON_KEY = "ey...TU_ANON_KEY...";        // <-- reemplazar
-    // 3) Tabla "rsvps": id uuid pk (default uuid_generate_v4), created_at timestamp default now(),
-    //    name text, contact text, costume text, drink text, plus1 text, note text
-
-    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-    const supaReady = (!SUPABASE_URL.includes("TU-") && !SUPABASE_ANON_KEY.includes("TU_"))
-      ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : null;
-
-    const form = document.getElementById('rsvpForm');
-    const statusEl = document.getElementById('status');
-
-    async function saveRSVP(row){
-      if(!supaReady) return { ok:false, error:"NO_SUPABASE" };
-      const { data, error } = await supaReady.from("rsvps").insert(row).select().single();
-      if(error) return { ok:false, error };
-      return { ok:true, data };
-    }
-
-    function downloadCSV(row){
-      const headers = ["timestamp","name","contact","costume","drink","plus1","note"];
-      const vals = [new Date().toISOString(), row.name, row.contact, row.costume, row.drink, row.plus1, row.note]
-        .map(v => `"${String(v??"").replaceAll('"','""')}"`).join(",");
-      const csv = headers.join(",")+"\n"+vals+"\n";
-      const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
-      const url = URL.createObjectURL(blob);
-      const a = Object.assign(document.createElement('a'), { href:url, download:"rsvp_fiesta.csv" });
-      a.click(); URL.revokeObjectURL(url);
-    }
-
-    form.addEventListener('submit', async (e)=>{
-      e.preventDefault();
-      statusEl.textContent = "Enviando...";
-      const fd = new FormData(form);
-      const row = {
-        name: fd.get('name')?.toString().trim(),
-        contact: fd.get('contact')?.toString().trim(),
-        costume: fd.get('costume')?.toString().trim(),
-        drink: fd.get('drink')?.toString(),
-        plus1: fd.get('plus1')?.toString(),
-        note: fd.get('note')?.toString().trim()
-      };
-      try{
-        const res = await saveRSVP(row);
-        if(res.ok){
-          statusEl.textContent = "✅ ¡Confirmado! Gracias por confirmar asistencia.";
-          statusEl.className = "footnote ok";
-          form.reset();
-        }else{
-          if(res.error === "NO_SUPABASE"){
-            downloadCSV(row);
-            statusEl.textContent = "⬇️ Sin base conectada aún: descargué un CSV con tu respuesta.";
-            statusEl.className = "footnote warn";
-            form.reset();
-          }else{
-            console.error(res.error);
-            statusEl.textContent = "❌ Error al guardar. Probá de nuevo.";
-            statusEl.className = "footnote err";
-          }
-        }
-      }catch(err){
-        console.error(err);
-        statusEl.textContent = "❌ Error inesperado. Intentá otra vez.";
-        statusEl.className = "footnote err";
-      }
-    });
-  </script>
-
-  <!-- Utilidades: countdown, copiar dirección, add-to-calendar -->
-  <script>
-    // Zona horaria fija (Cipolletti): UTC-03:00, sin DST
-    const target = new Date("2025-10-03T21:30:00-03:00"); // 3/oct/2025 21:30 ART
-
-    function tick(){
-      const now = new Date();
-      const diff = target.getTime() - now.getTime();
-      const d = Math.max(0, Math.floor(diff / (1000*60*60*24)));
-      const h = Math.max(0, Math.floor((diff / (1000*60*60)) % 24));
-      const m = Math.max(0, Math.floor((diff / (1000*60)) % 60));
-      const s = Math.max(0, Math.floor((diff / 1000) % 60));
-      const set = (id,val)=>document.getElementById(id).textContent = String(val).padStart(2,'0');
-      set('d',d); set('h',h); set('m',m); set('s',s);
-      if(diff <= 0) clearInterval(timer);
-    }
-    const timer = setInterval(tick, 1000); tick();
-
-    // Copiar dirección
-    document.getElementById('copyAddr').addEventListener('click', async ()=>{
-      const text = "Rodolfo Walsh 1579, Cipolletti, Río Negro, Argentina";
-      try{ await navigator.clipboard.writeText(text); alert("Dirección copiada ✅"); }
-      catch{ prompt("Copiá la dirección:", text); }
-    });
-
-    // Add to Calendar (.ics)
-    document.getElementById('addCal').addEventListener('click', (e)=>{
-      e.preventDefault();
-      const pad=n=>String(n).padStart(2,'0');
-      const dt=(y,m,d,hh,mm)=> y+pad(m)+pad(d)+"T"+pad(hh)+pad(mm)+"00";
-      // Evento local (sin TZID para compat universal)
-      const DTSTART = dt(2025,10,3,21,30);
-      const DTEND   = dt(2025,10,4,4,0);
-      const ics =
-`BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//Aynara//Cumple 22 Aynuuuu//ES
-BEGIN:VEVENT
-UID:${crypto.randomUUID()}
-DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z
-SUMMARY:🎭 Cumple 22 Aynuuuu — Fiesta de disfraces
-LOCATION:Rodolfo Walsh 1579, Cipolletti
-DESCRIPTION:Traé algo para tomar. Música, bailes y sorpresas. Premio al mejor disfraz.
-DTSTART:${DTSTART}
-DTEND:${DTEND}
-END:VEVENT
-END:VCALENDAR`;
-      const blob = new Blob([ics], {type: "text/calendar"});
-      const url = URL.createObjectURL(blob);
-      const a = Object.assign(document.createElement('a'), { href:url, download:"cumple-22-aynuuuu.ics" });
-      a.click(); URL.revokeObjectURL(url);
-    });
-  </script>
-</body>
-</html>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Cumple 22 Aynuuuu</title>
+<style>body{font-family:Arial,system-ui;background:#0f0f13;color:#fff;margin:0;padding:24px;text-align:center}
+.card{max-width:800px;margin:0 auto;background:#17171f;border:1px solid #2a2a33;border-radius:14px;padding:18px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #2a2a33;background:#0f0f16;color:#fff}
+button{width:100%;padding:12px;border:0;border-radius:10px;background:#a78bfa;color:#0b0b10;font-weight:700;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.row{grid-template-columns:1fr}}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.box{background:#0f0f16;border:1px solid #2a2a33;border-radius:10px;padding:10px}
+.num{font-weight:800;font-size:22px}.lab{font-size:12px;color:#c9c9da}</style></head>
+<body><div class="card"><h1>🎭 Cumple 22 Aynuuuu — 3/10/2025 21:30</h1>
+<p>📍 Rodolfo Walsh 1579, Cipolletti · Traé algo para tomar · Premio al mejor disfraz</p>
+<div class="count"><div class="box"><div id="d" class="num">--</div><div class="lab">Días</div></div>
+<div class="box"><div id="h" class="num">--</div><div class="lab">Horas</div></div><div class="box"><div id="m" class="num">--</div><div class="lab">Min</div></div>
+<div class="box"><div id="s" class="num">--</div><div class="lab">Seg</div></div></div>
+<iframe src="https://www.google.com/maps?q=Rodolfo+Walsh+1579,+Cipolletti&output=embed" style="width:100%;height:260px;border:0;border-radius:10px" loading="lazy"></iframe>
+<p><a href="https://www.google.com/maps/search/?api=1&query=Rodolfo+Walsh+1579%2C+Cipolletti" target="_blank">Abrir en Google Maps</a></p>
+<h3>Confirmar asistencia</h3>
+<form id="rsvpForm"><div class="row"><input name="name" placeholder="Nombre y apellido" required/>
+<input name="contact" placeholder="Contacto (WhatsApp o email)" required/></div>
+<div class="row"><input name="costume" placeholder="¿De qué te vas a disfrazar?"/>
+<select name="drink"><option>Gaseosas</option><option>Jugo</option><option>Alcohol</option></select></div>
+<textarea name="drink_note" placeholder="Especificar bebida (marca/sabor, cantidad)"></textarea>
+<input name="note" placeholder="Comentario (opcional)"/><button type="submit">✅ Confirmar asistencia</button>
+<p id="status" class="sub"></p></form></div>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const supa = createClient("https://ncgjzacgqdjvnrjtsvck.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5jZ2p6YWNncWRqdm5yanRzdmNrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg3NjkwMDMsImV4cCI6MjA3NDM0NTAwM30.szhrN8BILltkNnmfgNt8gBHs9vLa58wtMdQV7vrpqvI");
+const form=document.getElementById('rsvpForm'), statusEl=document.getElementById('status');
+form.addEventListener('submit',async(e)=>{e.preventDefault();statusEl.textContent="Enviando...";const fd=new FormData(form);
+const row={name:fd.get('name'),contact:fd.get('contact'),costume:fd.get('costume'),drink:fd.get('drink'),drink_note:fd.get('drink_note'),note:fd.get('note')};
+const {error}=await supa.from("rsvps").insert(row); if(error){statusEl.textContent="❌ "+error.message}else{statusEl.textContent="✅ ¡Confirmado!";form.reset();}});
+// countdown
+const target=new Date("2025-10-03T21:30:00-03:00");setInterval(()=>{const diff=target-new Date();const d=Math.max(0,Math.floor(diff/864e5));
+const h=Math.max(0,Math.floor(diff/36e5)%24);const m=Math.max(0,Math.floor(diff/6e4)%60);const s=Math.max(0,Math.floor(diff/1e3)%60);
+document.getElementById('d').textContent=String(d).padStart(2,'0');document.getElementById('h').textContent=String(h).padStart(2,'0');
+document.getElementById('m').textContent=String(m).padStart(2,'0');document.getElementById('s').textContent=String(s).padStart(2,'0');},1000);
+</script></body></html>
